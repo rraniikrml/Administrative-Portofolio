@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Placeholder dashboard Power BI FMCG Sales Performance Analysis">
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <rect x="0" y="0" width="1200" height="70" fill="#143059"/>
+  <text x="40" y="45" font-family="Arial, sans-serif" font-size="26" fill="#ffffff" font-weight="bold">FMCG Sales Performance Analysis - Power BI Dashboard</text>
+  <rect x="40" y="100" width="262" height="110" rx="8" fill="#e8eefb"/>
+  <rect x="322" y="100" width="262" height="110" rx="8" fill="#e8eefb"/>
+  <rect x="604" y="100" width="262" height="110" rx="8" fill="#e8eefb"/>
+  <rect x="886" y="100" width="274" height="110" rx="8" fill="#e8eefb"/>
+  <rect x="40" y="234" width="544" height="200" rx="8" fill="#f4f6fa"/>
+  <rect x="604" y="234" width="556" height="200" rx="8" fill="#f4f6fa"/>
+  <rect x="40" y="458" width="360" height="180" rx="8" fill="#f4f6fa"/>
+  <rect x="424" y="458" width="360" height="180" rx="8" fill="#f4f6fa"/>
+  <rect x="808" y="458" width="352" height="180" rx="8" fill="#f4f6fa"/>
+  <text x="600" y="660" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#64748b">Placeholder dashboard - ganti dengan file assets/images/fmcg-dashboard.svg</text>
+</svg>

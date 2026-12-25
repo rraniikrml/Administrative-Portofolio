@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Website portofolio profesional bidang Administration, Data Management, dan Microsoft Excel." />
+  <title>Portofolio | Administrative &amp; Data Management Enthusiast</title>
+
+  <!-- Font Google (gratis, hanya untuk tampilan; website tetap jalan tanpa internet) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- File CSS utama -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <nav class="nav container">
+      <a href="#home" class="nav__logo">RANI</a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#home" class="nav__link">Home</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME SECTION -->
+  <section class="hero" id="home">
+    <div class="container hero__inner">
+      <div class="hero__text reveal">
+        <p class="hero__greeting">Hello, I am</p>
+  
+        <h1 class="hero__name">RANI KARMELIA WIDYASARI</h1>
+
+        <h2 class="hero__headline">Administrative &amp; Data Management Enthusiast</h2>
+        <p class="hero__description">
+          Lulusan S1 Sistem Informasi yang memiliki minat dalam administrasi,
+          pengelolaan informasi dan pengolahan data.
+        </p>
+        <div class="hero__buttons">
+          <!-- Tombol menuju section Projects -->
+          <a href="#projects" class="btn btn--primary">View My Projects</a>
+          <!-- Tombol unduh CV -->
+          <a href="assets/documents/cv-placeholder.txt" download class="btn btn--outline">Download CV</a>
+        </div>
+      </div>
+
+      <!-- Kartu ringkasan singkat di sisi kanan (desktop) -->
+      <div class="hero__card reveal">
+        <h3>Focus Area</h3>
+        <ul>
+          <li>Administration</li>
+          <li>Data Management</li>
+          <li>Analysis</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. ABOUT ME
+  ============================================================ -->
+  <section class="section section--gray" id="about">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">About Me</span>
+        <h2 class="section__title">Tentang Saya</h2>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__text reveal">
+          <!-- GANTI: ceritakan profil singkat Anda dengan kalimat sendiri -->
+          <p>
+            Saya adalah lulusan S1 Sistem Informasi yang tertarik pada bidang
+            administrasi dan data management. Selama maasa perkuliahan, saya mempelajari
+            bagaimana informasi dikumpulkan, diolah, dan disajikan agar dapat
+            membantu proses pengambilan keputusan.
+          </p>
+          <p>
+            Mengembangkan kemampuan di bidang pengelolaan informasi dan analisis data seperti
+            mengolah, menganalisis, serta menyajikan data menjadi informasi yang akurat
+            menggunakan perangkat seperti Microsoft Office, Google Workspace, dan dashboard system seperti
+            Power BI.
+          </p>
+        </div>
+
+        <div class="about__info reveal">
+          <div class="about__info-item">
+            <span class="about__info-label">Pendidikan</span>
+            <p>S1 Sistem Informasi</p>
+          </div>
+          <div class="about__info-item">
+            <span class="about__info-label">Minat Utama</span>
+            <p>Administrasi &amp; Data Management</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILL -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">Skills</span>
+        <h2 class="section__title">Kemampuan</h2>
+      </div>
+      <div class="skills__grid" id="skillsGrid">
+        <!-- Skill cards akan otomatis muncul di sini (diisi oleh script.js) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT -->
+  <section class="section section--gray" id="projects">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">Portfolio</span>
+        <h2 class="section__title">Proyek Latihan</h2>
+        <p class="section__subtitle">
+          Kumpulan proyek latihan administrasi dan pengolahan data yang telah
+          saya kerjakan menggunakan Microsoft Excel.
+        </p>
+      </div>
+
+      <!-- Setiap proyek dirender script.js sebagai satu baris showcase horizontal -->
+      <div class="project-list" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">Contact</span>
+        <h2 class="section__title">Hubungi Saya</h2>
+      </div>
+
+      <!-- Setiap kotak grid adalah tautan penuh: klik di area mana pun
+           pada kotak akan langsung membuka link tersebut. -->
+      <div class="contact__grid">
+        <!-- Kotak Email: membuka halaman tulis email Gmail di browser -->
+        <a class="contact__card reveal"
+           href="https://mail.google.com/mail/?view=cm&fs=1&to=rraniikrml@gmail.com"
+           target="_blank" rel="noopener">
+          <span class="contact__icon" aria-hidden="true">
+            <!-- Ikon amplop email -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m2 7 10 6 10-6" />
+            </svg>
+          </span>
+          <span class="contact__label">Email</span>
+        </a>
+        <a class="contact__card reveal"
+           href="https://www.linkedin.com/in/rani-karmelia-50a64b32a"
+           target="_blank" rel="noopener">
+          <span class="contact__icon" aria-hidden="true">
+            <!-- Ikon LinkedIn: kotak logo dengan huruf "in" -->
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="4" fill="var(--navy)" />
+              <text x="12" y="16.5" text-anchor="middle"
+                    font-family="Arial, Helvetica, sans-serif" font-size="9.5"
+                    font-weight="700" fill="#ffffff">in</text>
+            </svg>
+          </span>
+          <span class="contact__label">LinkedIn</span>
+        </a>
+        <a class="contact__card reveal" href="https://github.com/rraniikrml" target="_blank" rel="noopener">
+          <span class="contact__icon" aria-hidden="true">
+            <!-- Ikon git branch sebagai representasi GitHub -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="6" y1="3" x2="6" y2="15" />
+              <circle cx="18" cy="6" r="3" />
+              <circle cx="6" cy="18" r="3" />
+              <path d="M18 9a9 9 0 0 1-9 9" />
+            </svg>
+          </span>
+          <span class="contact__label">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year">2026</span> Rani Karmelia Widyasari. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MODAL DETAIL PROYEK
+       Isinya diisi oleh script.js ketika tombol "View Details" diklik.
+  ============================================================ -->
+  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__content" role="document">
+      <button class="modal__close" id="modalClose" aria-label="Tutup detail proyek">&times;</button>
+
+      <!-- Judul proyek -->
+      <span class="modal__tag" id="modalTag">Project</span>
+      <h3 class="modal__title" id="modalTitle">Judul Proyek</h3>
+
+      <!-- Project Overview -->
+      <div class="modal__block">
+        <h4>Project Overview</h4>
+        <p id="modalOverview"></p>
+      </div>
+
+      <!-- Project Objectives -->
+      <div class="modal__block">
+        <h4>Project Objectives</h4>
+        <ul class="modal__list" id="modalObjectives"></ul>
+      </div>
+
+      <!-- Dashboard Preview / Project Screenshot (judul bisa berubah per proyek) -->
+      <div class="modal__block">
+        <h4 id="modalScreenshotHeading">Project Screenshot</h4>
+        <div class="modal__screenshot">
+          <img id="modalScreenshot" src="assets/images/Picture3.jpg"
+               alt="Screenshot proyek" />
+          <p class="modal__note">Klik gambar untuk memperbesar.</p>
+        </div>
+      </div>
+
+      <!-- Analysis & Findings (tampil hanya untuk proyek yang menyediakan data) -->
+      <div class="modal__block" id="modalBlockAnalysis">
+        <h4>Analysis &amp; Findings</h4>
+        <ul class="modal__list" id="modalAnalysis"></ul>
+      </div>
+
+      <!-- Business Insights (tampil hanya untuk proyek yang menyediakan data) -->
+      <div class="modal__block" id="modalBlockInsights">
+        <h4>Business Insights</h4>
+        <ul class="modal__list" id="modalInsights"></ul>
+      </div>
+
+      <!-- Tools & Skills (judul bisa berubah per proyek) -->
+      <div class="modal__block">
+        <h4 id="modalToolsHeading">Tools Used</h4>
+        <div class="badges" id="modalTools"></div>
+        <div class="badges modal__skills" id="modalSkills"></div>
+      </div>
+
+      <!-- Workflow -->
+      <div class="modal__block">
+        <h4>Workflow</h4>
+        <ol class="modal__steps" id="modalWorkflow"></ol>
+      </div>
+
+      <!-- Key Features -->
+      <div class="modal__block">
+        <h4>Key Features</h4>
+        <ul class="modal__list modal__list--check" id="modalFeatures"></ul>
+      </div>
+
+      <!-- Tombol aksi: link akses file proyek dan unduh file -->
+      <div class="modal__actions">
+        <!-- Tombol ini diisi script.js dari data previewUrl tiap proyek -->
+        <a class="btn btn--outline" id="modalPreview" href="#" target="_blank" rel="noopener">
+          View Google Sheets
+        </a>
+        <a class="btn btn--primary" id="modalDownload" href="#" download>
+          Download Project File
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay untuk melihat screenshot dalam ukuran besar (image preview) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox__inner">
+      <img id="lightboxImage" src="" alt="Screenshot proyek diperbesar" />
+      <p class="lightbox__hint">Klik di mana saja untuk menutup</p>
+    </div>
+  </div>
+
+  <!-- Tombol kembali ke atas -->
+  <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">&uarr;</button>
+
+  <!-- File JavaScript utama -->
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

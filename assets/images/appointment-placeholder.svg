@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Placeholder screenshot Appointment Tracker and Summary">
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <rect x="0" y="0" width="1200" height="80" fill="#143059"/>
+  <text x="48" y="50" font-family="Arial, sans-serif" font-size="26" fill="#ffffff" font-weight="bold">Appointment Tracker &amp; Summary</text>
+  <rect x="48" y="120" width="330" height="60" rx="6" fill="#e8eefb"/>
+  <rect x="48" y="200" width="330" height="380" rx="8" fill="#f4f6fa"/>
+  <rect x="418" y="120" width="360" height="200" rx="8" fill="#e8eefb"/>
+  <rect x="418" y="344" width="360" height="236" rx="8" fill="#f4f6fa"/>
+  <rect x="810" y="120" width="342" height="460" rx="8" fill="#e8eefb"/>
+  <text x="600" y="630" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#64748b">Placeholder screenshot - ganti dengan file assets/images/appointment-placeholder.svg</text>
+</svg>

@@ -1,0 +1,952 @@
+/* ============================================================
+   STYLE UTAMA - Portofolio Administrative & Data Management
+   ------------------------------------------------------------
+   Skema warna (corporate):
+   - Navy   : #143059 (utama) dan #0d2240 (gelap)
+   - Putih  : #ffffff
+   - Abu    : #f4f6fa (latar terang) dan #64748b (teks sekunder)
+   Struktur file:
+   1. Variabel & reset
+   2. Tombol & elemen umum
+   3. Navbar
+   4. Hero / Home
+   5. Section umum (judul, tag)
+   6. About
+   7. Skills
+   8. Projects (cards)
+   9. Contact & footer
+   10. Modal & lightbox
+   11. Back to top & animasi scroll
+   12. Responsive (tablet & smartphone)
+============================================================ */
+
+/* ---------- 1. Variabel & reset ---------- */
+:root {
+  --navy: #143059;
+  --navy-dark: #0d2240;
+  --navy-soft: #1d4278;
+  --white: #ffffff;
+  --gray-light: #f4f6fa;
+  --gray-border: #dfe4ee;
+  --text-dark: #1e2a3b;
+  --text-muted: #64748b;
+  --accent: #2f6fed;
+
+  --radius: 10px;
+  --shadow-sm: 0 2px 8px rgba(20, 48, 89, 0.08);
+  --shadow-md: 0 8px 24px rgba(20, 48, 89, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  /* Smooth scrolling untuk semua anchor (#about, #projects, dst.) */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--white);
+  line-height: 1.7;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin-inline: auto;
+}
+
+/* ---------- 2. Tombol & elemen umum ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn--primary {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.btn--primary:hover {
+  background-color: var(--navy-soft);
+  transform: translateY(-2px);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.btn--outline:hover {
+  background-color: var(--navy);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* Badge kecil untuk tools / kategori */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: #e8eefb;
+  color: var(--navy);
+}
+
+/* ---------- 3. Navbar ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--gray-border);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Bayangan muncul saat halaman di-scroll (diatur script.js) */
+.navbar.navbar--scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.nav__logo {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--navy);
+  letter-spacing: 0.02em;
+}
+
+.nav__menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav__link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.25s ease;
+}
+
+/* Garis bawah animasi pada link menu */
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.nav__link:hover,
+.nav__link.nav__link--active {
+  color: var(--navy);
+}
+
+.nav__link:hover::after,
+.nav__link.nav__link--active::after {
+  width: 100%;
+}
+
+/* Tombol hamburger (hanya tampil di layar kecil) */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.nav__toggle span {
+  width: 24px;
+  height: 2px;
+  background-color: var(--navy);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Bentuk tombol hamburger menjadi tanda silang saat menu terbuka */
+.nav__toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav__toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.nav__toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 4. Hero / Home ---------- */
+.hero {
+  padding: 160px 0 90px; /* ruang ekstra atas karena navbar fixed */
+  background-color: var(--white);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero__greeting {
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.hero__name {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  color: var(--navy-dark);
+  line-height: 1.2;
+  margin: 10px 0 8px;
+}
+
+.hero__headline {
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+
+.hero__description {
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-bottom: 30px;
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero__card {
+  background-color: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.hero__card h3 {
+  font-size: 1rem;
+  margin-bottom: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero__card li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-weight: 500;
+}
+
+.hero__card li:last-child {
+  border-bottom: none;
+}
+
+/* ---------- 5. Section umum ---------- */
+.section {
+  padding: 90px 0;
+}
+
+/* Latar abu-abu terang untuk section selang-seling */
+.section--gray {
+  background-color: var(--gray-light);
+}
+
+.section__head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 48px;
+}
+
+.section__tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section__title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  color: var(--navy-dark);
+  margin-top: 6px;
+}
+
+.section__subtitle {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+/* ---------- 6. About ---------- */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.about__text p {
+  margin-bottom: 16px;
+  color: var(--text-dark);
+}
+
+.about__info {
+  display: grid;
+  gap: 16px;
+}
+
+.about__info-item {
+  background-color: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.about__info-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+/* ---------- 7. Skills ---------- */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  background-color: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--navy);
+}
+
+/* Kotak ikon di dalam skill card (teks singkat, tanpa gambar) */
+.skill-card__icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: #e8eefb;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.skill-card__name {
+  font-weight: 600;
+  color: var(--navy-dark);
+  font-size: 0.98rem;
+}
+
+.skill-card__desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ---------- 8. Projects (horizontal showcase) ----------
+   Setiap proyek menjadi satu baris showcase dua kolom 50:50:
+   kiri screenshot besar, kanan judul + deskripsi + tombol.
+   Semua proyek memakai class yang sama agar tampilan konsisten.
+--------------------------------------------------------- */
+.project-list {
+  display: grid;
+  gap: 32px; /* jarak antar baris proyek */
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* proporsi 50:50 */
+  background-color: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: 12px;
+  overflow: hidden; /* agar sudut gambar mengikuti radius container */
+  box-shadow: 0 1px 3px rgba(20, 48, 89, 0.06); /* shadow sangat halus */
+  transition: box-shadow 0.25s ease;
+}
+
+.showcase:hover {
+  box-shadow: 0 4px 14px rgba(20, 48, 89, 0.1);
+}
+
+/* Kolom kiri: screenshot memenuhi area preview */
+.showcase__media {
+  background-color: var(--gray-light); /* latar saat gambar termuat lambat */
+  min-height: 340px; /* ukuran preview konsisten untuk semua proyek */
+}
+
+.showcase__media img {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  object-fit: cover; /* gambar proporsional dan memenuhi area */
+  display: block;
+}
+
+/* Kolom kanan: konten di tengah secara vertikal */
+.showcase__body {
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* konten vertikal di tengah kolom kanan */
+  gap: 10px;
+}
+
+.showcase__tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.showcase__title {
+  font-size: 1.3rem;
+  color: var(--navy-dark); /* dark navy */
+  line-height: 1.35;
+}
+
+.showcase__meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted); /* charcoal terang */
+}
+
+.showcase__desc {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.showcase__body .btn {
+  align-self: flex-start; /* tombol navy di sebelah kiri konten */
+}
+
+.btn--small {
+  padding: 9px 18px;
+  font-size: 0.85rem;
+}
+
+/* Responsif khusus showcase proyek:
+   tablet tetap horizontal; mobile menjadi satu kolom, gambar di atas. */
+@media (max-width: 900px) {
+  .showcase__media,
+  .showcase__media img {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 680px) {
+  .showcase {
+    grid-template-columns: 1fr; /* gambar di atas, konten di bawah */
+  }
+
+  .showcase__media,
+  .showcase__media img {
+    min-height: 220px;
+  }
+
+  .showcase__body {
+    padding: 24px 22px;
+  }
+
+  /* Tombol memenuhi lebar container pada layar sempit */
+  .showcase__body .btn {
+    align-self: stretch;
+    text-align: center;
+  }
+}
+
+/* ---------- 9. Contact & footer ---------- */
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.contact__card {
+  background-color: var(--white);
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.contact__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--navy);
+}
+
+.contact__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+/* Kotak ikon pada setiap kartu contact */
+.contact__icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 6px;
+  border-radius: 14px;
+  background-color: #e8eefb;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.contact__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Warna ikon berubah saat kartu di-hover */
+.contact__card:hover .contact__icon {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.contact__cta {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.contact__cta p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.contact {
+  background-color: var(--gray-light);
+}
+
+.footer {
+  background-color: var(--navy-dark);
+  color: var(--white);
+  padding: 26px 0;
+}
+
+.footer__inner {
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+/* ---------- 10. Modal & lightbox ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none; /* disembunyikan secara default */
+  z-index: 200;
+}
+
+.modal.is-open {
+  display: block;
+}
+
+.modal__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(13, 34, 64, 0.65);
+}
+
+.modal__content {
+  position: relative;
+  max-width: 720px;
+  max-height: 86vh;
+  overflow-y: auto; /* konten panjang tetap bisa di-scroll */
+  margin: 7vh auto 0;
+  background-color: var(--white);
+  border-radius: var(--radius);
+  padding: 36px 32px 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--gray-light);
+  color: var(--navy);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.modal__close:hover {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.modal__tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.modal__title {
+  font-size: 1.4rem;
+  color: var(--navy-dark);
+  margin: 6px 0 22px;
+  padding-right: 40px;
+}
+
+.modal__block {
+  margin-bottom: 24px;
+}
+
+.modal__block h4 {
+  font-size: 0.95rem;
+  color: var(--navy);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--gray-border);
+}
+
+.modal__block p {
+  color: var(--text-dark);
+  font-size: 0.93rem;
+}
+
+.modal__list {
+  display: grid;
+  gap: 6px;
+}
+
+.modal__list li {
+  font-size: 0.93rem;
+  color: var(--text-dark);
+  padding-left: 18px;
+  position: relative;
+}
+
+/* Bullet titik untuk objectives */
+.modal__list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+/* Tanda centang untuk key features */
+.modal__list--check li::before {
+  content: "\2713";
+  background: none;
+  width: auto;
+  height: auto;
+  top: 0;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.modal__steps {
+  display: grid;
+  gap: 8px;
+  counter-reset: step;
+  /* Nomor bawaan <ol> dimatikan; penomoran memakai lingkaran CSS di bawah */
+  list-style: none;
+}
+
+.modal__steps li {
+  font-size: 0.93rem;
+  color: var(--text-dark);
+  padding-left: 34px;
+  position: relative;
+}
+
+/* Nomor langkah pada workflow */
+.modal__steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #e8eefb;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal__screenshot img {
+  width: 100%;
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius);
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+
+.modal__screenshot img:hover {
+  transform: scale(1.01);
+}
+
+.modal__note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.modal__actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Baris badge skill pada blok Tools & Skills */
+.modal__skills {
+  margin-top: 8px;
+}
+
+/* Lightbox: tampilan screenshot ukuran besar */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(13, 34, 64, 0.9);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox__inner {
+  text-align: center;
+  max-width: min(920px, 96vw);
+}
+
+.lightbox__inner img {
+  max-height: 80vh;
+  width: auto;
+  margin-inline: auto;
+  border-radius: var(--radius);
+  background-color: var(--white);
+}
+
+.lightbox__hint {
+  color: var(--white);
+  font-size: 0.85rem;
+  margin-top: 14px;
+}
+
+/* ---------- 11. Back to top & animasi scroll ---------- */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--navy);
+  color: var(--white);
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease,
+    background-color 0.25s ease;
+  z-index: 150;
+}
+
+/* Tombol tampil saat halaman di-scroll (diatur script.js) */
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: var(--accent);
+}
+
+/* Animasi ringan saat elemen masuk layar (diatur script.js) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- 12. Responsive ---------- */
+/* Tablet */
+@media (max-width: 900px) {
+  .hero__inner,
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 130px;
+  }
+}
+
+/* Smartphone */
+@media (max-width: 680px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .nav__toggle {
+    display: flex;
+  }
+
+  /* Menu berubah menjadi panel drop-down */
+  .nav__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--gray-border);
+    padding: 0 6%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+
+  .nav__menu.is-open {
+    max-height: 320px;
+    padding: 12px 6% 18px;
+  }
+
+  .nav__menu li {
+    width: 100%;
+  }
+
+  .nav__link {
+    display: block;
+    padding: 12px 0;
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+
+  .hero__buttons .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .modal__content {
+    margin: 4vh auto 0;
+    padding: 28px 20px 24px;
+  }
+}

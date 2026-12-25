@@ -1,26 +1,10 @@
 /* ============================================================
    SCRIPT UTAMA - Portofolio Administrative & Data Management
    ------------------------------------------------------------
-   Isi file ini:
-   1. Data SKILLS  : daftar skill yang muncul pada section Skills
-   2. Data PROJECTS: detail lengkap proyek (untuk showcase & modal)
-   3. Render skills dan project showcase ke halaman
-   4. Navbar: menu mobile & link aktif saat scroll
-   5. Modal detail proyek (buka/tutup)
-   6. Lightbox image preview untuk screenshot
-   7. Tombol back to top
-   8. Animasi ringan saat scroll (IntersectionObserver)
-
-   CATATAN PENTING UNTUK PEMULA:
-   - Untuk mengganti isi proyek, cukup ubah array PROJECTS di bawah.
-   - Untuk mengganti gambar proyek, letakkan file gambar Anda di folder
-     assets/images lalu ubah nilai "screenshot".
-   - Untuk mengganti file unduhan, letakkan file Anda di folder
-     assets/projects lalu ubah nilai "file".
 ============================================================ */
 
 /* ------------------------------------------------------------
-   1. DATA SKILLS
+   DATA SKILLS
 ------------------------------------------------------------ */
 const SKILLS = [
   { icon: "XL",  name: "Microsoft Excel",       desc: "Pengolahan data & spreadsheet" },
@@ -32,22 +16,7 @@ const SKILLS = [
 ];
 
 /* ------------------------------------------------------------
-   2. DATA PROJECTS
-   Setiap proyek dirender sebagai SATU BARIS SHOWCASE HORIZONTAL:
-   screenshot di kiri, judul/deskripsi/tombol di kanan.
-
-   Keterangan kolom:
-   - tag            : label tampil di showcase (mis. "Project 01")
-   - category       : kategori proyek (tampil di atas judul)
-   - description     : deskripsi singkat proyek (tampil di showcase)
-   - screenshot      : path gambar (folder assets/images)
-   - file            : path file unduhan (folder assets/projects);
-                        opsional, jika kosong tombol download disembunyikan
-   - previewUrl     : link online (mis. Google Sheets); opsional
-   - previewLabel   : teks tombol link online; opsional
-   - downloadLabel  : teks tombol download; default "Download Project File"
-   - analysis, insights, skillsText : bagian tambahan modal (opsional;
-                        khususnya untuk proyek analisis seperti Project 05)
+   DATA PROJECTS
 ------------------------------------------------------------ */
 const PROJECTS = [
   {
@@ -135,7 +104,6 @@ const PROJECTS = [
       "Operational Summary"
     ],
     screenshot: "assets/images/Picture1.jpg",
-    // GANTI: ganti dengan file dashboard operasional tersendiri bila sudah ada
     file: "assets/documents/Administrasi dan Transaksi.xlsx"
   },
   {
@@ -169,14 +137,12 @@ const PROJECTS = [
     ],
     // Bagian tambahan khusus proyek analisis (tampil di modal)
     analysis: [
-      // GANTI: isi dengan temuan analisis aktual dari dashboard Anda
       "Kinerja penjualan dirangkum pada periode terpilih menggunakan visual interaktif",
       "Distribusi pendapatan dan kontribusi produk dijabarkan per kategori",
       "Membandingkan kinerja cabang untuk mengidentifikasi keunggulan relatif",
       "Tren penjualan dipantau untuk mengidentifikasi pola dari waktu ke waktu"
     ],
     insights: [
-      // GANTI: isi dengan insight bisnis aktual dari analisis Anda
       "Dashboard mempercepat peninjauan hasil penjualan berbasis data",
       "Filter memungkinkan eksplorasi berdasarkan produk, cabang, dan periode"
     ],
@@ -185,7 +151,6 @@ const PROJECTS = [
       "Data Modelling",
       "Pelaporan Interaktif"
     ],
-    // GANTI: ganti dengan screenshot dashboard Power BI asli Anda
     screenshot: "assets/images/PBI.jpg",
     // Label khusus tampilan modal Project 05
     screenshotLabel: "Dashboard Preview",
@@ -225,8 +190,6 @@ const PROJECTS = [
 
 /* ------------------------------------------------------------
    3. RENDER SKILL CARDS & PROJECT SHOWCASE
-   Bagian ini mengisi section Skills dan Projects secara otomatis
-   berdasarkan data SKILLS dan PROJECTS di atas.
 ------------------------------------------------------------ */
 const skillsGrid = document.getElementById("skillsGrid");
 const projectsGrid = document.getElementById("projectsGrid");
@@ -244,7 +207,7 @@ SKILLS.forEach(function (skill) {
   skillsGrid.appendChild(card);
 });
 
-// Buat SATU BARIS SHOWCASE per proyek:
+// SATU BARIS SHOWCASE per proyek:
 // kolom kiri screenshot besar, kolom kanan judul, meta, deskripsi, tombol.
 PROJECTS.forEach(function (project, index) {
   const row = document.createElement("article");
@@ -270,16 +233,13 @@ PROJECTS.forEach(function (project, index) {
 
 /* ------------------------------------------------------------
    4. NAVBAR
-   a) Tombol hamburger untuk layar kecil
-   b) Bayangan navbar saat halaman di-scroll
-   c) Link menu aktif mengikuti section yang terlihat
 ------------------------------------------------------------ */
 const navToggle = document.getElementById("navToggle");
 const navMenu = document.getElementById("navMenu");
 const navbar = document.getElementById("navbar");
 const navLinks = document.querySelectorAll(".nav__link");
 
-// a) Buka/tutup menu mobile
+// Buka/tutup menu mobile
 navToggle.addEventListener("click", function () {
   const isOpen = navMenu.classList.toggle("is-open");
   navToggle.classList.toggle("is-open", isOpen);
@@ -295,15 +255,14 @@ navLinks.forEach(function (link) {
   });
 });
 
-// c) Tandai link menu sesuai section yang sedang terlihat
+// link menu sesuai section yang sedang terlihat
 const sections = document.querySelectorAll("section[id]");
 
 function highlightNavOnScroll() {
-  // b) Bayangan navbar muncul setelah halaman sedikit di-scroll
+  // Bayangan navbar muncul setelah halaman sedikit di-scroll
   navbar.classList.toggle("navbar--scrolled", window.scrollY > 10);
 
-  // Tinggi navbar diukur langsung agar offset selalu akurat,
-  // baik di desktop maupun saat menu mobile sedang terbuka.
+  // Tinggi navbar mobile dan dekstop
   const navOffset = navbar.offsetHeight + 24;
 
   let currentId = "home";
@@ -314,10 +273,7 @@ function highlightNavOnScroll() {
     }
   });
 
-  // Kasus khusus section terakhir (Contact): halaman sering tidak bisa
-  // di-scroll cukup jauh untuk melewati offsetTop-nya karena sisa konten
-  // di bawahnya lebih pendek dari tinggi layar. Saat pengguna sudah
-  // berada di dasar halaman, section terakhir dipaksa menjadi aktif.
+ 
   const bottomReached =
     window.innerHeight + window.scrollY >=
     document.documentElement.scrollHeight - 2;
@@ -335,8 +291,6 @@ function highlightNavOnScroll() {
 
 /* ------------------------------------------------------------
    5. MODAL DETAIL PROYEK
-   Buka modal saat tombol Lihat Detail Project diklik, lalu isi
-   seluruh konten modal dari data PROJECTS.
 ------------------------------------------------------------ */
 const modal = document.getElementById("projectModal");
 const modalClose = document.getElementById("modalClose");
@@ -391,7 +345,7 @@ projectsGrid.addEventListener("click", function (event) {
 
   const project = PROJECTS[Number(button.dataset.projectIndex)];
 
-  // Isi seluruh bagian modal dengan data proyek terkait
+  // Isi seluruh bagian modal dengan data proyek
   modalTag.textContent = project.tag;
   modalTitle.textContent = project.title;
   modalOverview.textContent = project.overview;
@@ -404,15 +358,13 @@ projectsGrid.addEventListener("click", function (event) {
   fillList(modalAnalysis, project.analysis || []);
   fillList(modalInsights, project.insights || []);
 
-  // Blok tambahan hanya tampil untuk proyek yang menyediakan datanya
+  
   toggleBlock(blockAnalysis, Boolean(project.analysis));
   toggleBlock(blockInsights, Boolean(project.insights));
 
   modalScreenshot.src = project.screenshot;
   modalScreenshot.alt = "Screenshot " + project.title;
 
-  // Judul blok gambar & blok tools bisa berbeda per proyek
-  // (Project 05 memakai "Dashboard Preview" dan "Tools & Skills").
   modalScreenshotHeading.textContent = project.screenshotLabel || "Project Screenshot";
   modalToolsHeading.textContent = project.toolsLabel || "Tools Used";
 
@@ -468,7 +420,6 @@ document.addEventListener("keydown", function (event) {
 
 /* ------------------------------------------------------------
    6. LIGHTBOX (IMAGE PREVIEW SCREENSHOT)
-   Klik screenshot pada modal akan menampilkan gambar ukuran besar.
 ------------------------------------------------------------ */
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
@@ -498,8 +449,6 @@ backToTop.addEventListener("click", function () {
 
 /* ------------------------------------------------------------
    8. ANIMASI RINGAN SAAT SCROLL
-   IntersectionObserver menambahkan class "is-visible" pada setiap
-   elemen .reveal saat elemen tersebut mulai terlihat di layar.
 ------------------------------------------------------------ */
 const revealElements = document.querySelectorAll(".reveal");
 
@@ -528,7 +477,7 @@ if ("IntersectionObserver" in window) {
 
 /* ------------------------------------------------------------
    Event scroll utama
-   Menggunakan requestAnimationFrame agar scroll tetap halus.
+   Menggunakan requestAnimationFrame.
 ------------------------------------------------------------ */
 let ticking = false;
 window.addEventListener("scroll", function () {

@@ -6,12 +6,11 @@
   <meta name="description" content="Website portofolio profesional bidang Administration, Data Management, dan Microsoft Excel." />
   <title>Portofolio | Administrative &amp; Data Management Enthusiast</title>
 
-  <!-- Font Google (gratis, hanya untuk tampilan; website tetap jalan tanpa internet) -->
+  <!-- Font Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- File CSS utama -->
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -80,7 +79,6 @@
 
       <div class="about__grid">
         <div class="about__text reveal">
-          <!-- GANTI: ceritakan profil singkat Anda dengan kalimat sendiri -->
           <p>
             Saya adalah lulusan S1 Sistem Informasi yang tertarik pada bidang
             administrasi dan data management. Selama maasa perkuliahan, saya mempelajari
@@ -117,7 +115,7 @@
         <h2 class="section__title">Kemampuan</h2>
       </div>
       <div class="skills__grid" id="skillsGrid">
-        <!-- Skill cards akan otomatis muncul di sini (diisi oleh script.js) -->
+        <!-- Skill cards diisi oleh script.js -->
       </div>
     </div>
   </section>
@@ -134,7 +132,7 @@
         </p>
       </div>
 
-      <!-- Setiap proyek dirender script.js sebagai satu baris showcase horizontal -->
+      <!-- proyek dirender script.js sebagai satu baris showcase horizontal -->
       <div class="project-list" id="projectsGrid"></div>
     </div>
   </section>
@@ -147,10 +145,8 @@
         <h2 class="section__title">Hubungi Saya</h2>
       </div>
 
-      <!-- Setiap kotak grid adalah tautan penuh: klik di area mana pun
-           pada kotak akan langsung membuka link tersebut. -->
       <div class="contact__grid">
-        <!-- Kotak Email: membuka halaman tulis email Gmail di browser -->
+        <!-- Kotak Email -->
         <a class="contact__card reveal"
            href="https://mail.google.com/mail/?view=cm&fs=1&to=rraniikrml@gmail.com"
            target="_blank" rel="noopener">
@@ -168,7 +164,7 @@
            href="https://www.linkedin.com/in/rani-karmelia-50a64b32a"
            target="_blank" rel="noopener">
           <span class="contact__icon" aria-hidden="true">
-            <!-- Ikon LinkedIn: kotak logo dengan huruf "in" -->
+            <!-- Ikon LinkedIn -->
             <svg viewBox="0 0 24 24">
               <rect x="2" y="2" width="20" height="20" rx="4" fill="var(--navy)" />
               <text x="12" y="16.5" text-anchor="middle"
@@ -180,7 +176,7 @@
         </a>
         <a class="contact__card reveal" href="https://github.com/rraniikrml" target="_blank" rel="noopener">
           <span class="contact__icon" aria-hidden="true">
-            <!-- Ikon git branch sebagai representasi GitHub -->
+            <!-- Ikon git branch -->
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="6" y1="3" x2="6" y2="15" />
@@ -206,7 +202,6 @@
 
   <!-- ============================================================
        MODAL DETAIL PROYEK
-       Isinya diisi oleh script.js ketika tombol "View Details" diklik.
   ============================================================ -->
   <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal__overlay" data-close-modal></div>
@@ -229,7 +224,7 @@
         <ul class="modal__list" id="modalObjectives"></ul>
       </div>
 
-      <!-- Dashboard Preview / Project Screenshot (judul bisa berubah per proyek) -->
+      <!-- Dashboard Preview / Project Screenshot -->
       <div class="modal__block">
         <h4 id="modalScreenshotHeading">Project Screenshot</h4>
         <div class="modal__screenshot">
@@ -239,19 +234,19 @@
         </div>
       </div>
 
-      <!-- Analysis & Findings (tampil hanya untuk proyek yang menyediakan data) -->
+      <!-- Analysis & Findings -->
       <div class="modal__block" id="modalBlockAnalysis">
         <h4>Analysis &amp; Findings</h4>
         <ul class="modal__list" id="modalAnalysis"></ul>
       </div>
 
-      <!-- Business Insights (tampil hanya untuk proyek yang menyediakan data) -->
+      <!-- Business Insights -->
       <div class="modal__block" id="modalBlockInsights">
         <h4>Business Insights</h4>
         <ul class="modal__list" id="modalInsights"></ul>
       </div>
 
-      <!-- Tools & Skills (judul bisa berubah per proyek) -->
+      <!-- Tools & Skills -->
       <div class="modal__block">
         <h4 id="modalToolsHeading">Tools Used</h4>
         <div class="badges" id="modalTools"></div>
@@ -270,9 +265,8 @@
         <ul class="modal__list modal__list--check" id="modalFeatures"></ul>
       </div>
 
-      <!-- Tombol aksi: link akses file proyek dan unduh file -->
+      <!-- Tombol aksi -->
       <div class="modal__actions">
-        <!-- Tombol ini diisi script.js dari data previewUrl tiap proyek -->
         <a class="btn btn--outline" id="modalPreview" href="#" target="_blank" rel="noopener">
           View Google Sheets
         </a>
